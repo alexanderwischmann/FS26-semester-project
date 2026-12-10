@@ -57,6 +57,7 @@ def make_figure(snapshots, SNAPSHOT_TITLES):
         plotted_snapshots.append(
             {
                 "time_s": snapshot["time_s"],
+                "centroid_s_m": float(np.mean(snapshot["positions_m"][:, 2])),
                 "positions_m": snapshot["positions_m"][sample_indices],
                 "momenta_MeV_c": snapshot["momenta_MeV_c"][sample_indices],
             }
@@ -89,7 +90,9 @@ def make_figure(snapshots, SNAPSHOT_TITLES):
         # --- Momentum Phase Space ---
         histogram_axis = fig.add_subplot(grid[0, column])
         histogram_axis.scatter(z, u, s=4, alpha=0.35, linewidths=0)
-        histogram_axis.set_title(SNAPSHOT_TITLES[column])
+        histogram_axis.set_title(
+            f"{SNAPSHOT_TITLES[column]} ($s={snapshot['centroid_s_m']:.3f}$ m)"
+        )
         histogram_axis.set_xlabel(r"$z - \mu_z$ [m]")
         histogram_axis.set_ylabel(r"$u_z = p_z/(m_ec)$ [$\beta\gamma$]")
 
